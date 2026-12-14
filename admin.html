@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Правила для модерации · anyone?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf3fd;--bg2:#d6e8fb;--ink:#0d1b3d;--mute:#4a5d82;--card:#ffffff;--line:#c4d6ee;--acc:#0a8f78;--acc2:#b9780a;--hero1:#bfdcf7;--hero2:#eaf3fd;--step1:#7fc8f8;--step2:#4fb3a6;--step3:#e0a93a;--step4:#d4565f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070c24;--bg2:#0d1638;--ink:#e8f1ff;--mute:#93a6cf;--card:#101a40;--line:#243263;--acc:#62e6c4;--acc2:#ffd978;--hero1:#14214f;--hero2:#070c24;--step1:#3d8fd1;--step2:#2fa595;--step3:#d9a22f;--step4:#e0626b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#070c24;--bg2:#0d1638;--ink:#e8f1ff;--mute:#93a6cf;--card:#101a40;--line:#243263;--acc:#62e6c4;--acc2:#ffd978;--hero1:#14214f;--hero2:#070c24;--step1:#3d8fd1;--step2:#2fa595;--step3:#d9a22f;--step4:#e0626b;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--acc2);outline-offset:3px;border-radius:6px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--hero1),var(--hero2));padding:56px 22px 64px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.aur{position:absolute;inset:-20% -10% 30% -10%;background:radial-gradient(60% 50% at 30% 40%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 70%),radial-gradient(50% 45% at 75% 30%,color-mix(in srgb,#a57bff 34%,transparent),transparent 70%);filter:blur(24px);opacity:.8}
+.wrap{position:relative;max-width:720px;margin:0 auto}
+h1{font:700 clamp(44px,12vw,88px)/1 Unbounded,Manrope,sans-serif;margin:0 0 14px;letter-spacing:-.02em}
+.sub{font-size:19px;max-width:30em;margin:0 0 20px}
+.ver{color:var(--mute);font-size:15px;margin:0}
+.theme{position:absolute;right:0;top:-34px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:500 14px Manrope,sans-serif;cursor:pointer}
+main{max-width:720px;margin:0 auto;padding:12px 22px 64px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+nav.toc a{font-size:15px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+nav.toc a:hover{border-color:var(--acc)}
+h2{font:700 clamp(24px,5vw,32px)/1.15 Unbounded,Manrope,sans-serif;margin:52px 0 16px}
+ol.rules{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;gap:14px}
+ol.rules>li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 66px;position:relative}
+ol.rules>li::before{content:counter(r);position:absolute;left:18px;top:16px;width:36px;height:36px;border-radius:12px;background:var(--acc);color:var(--bg);font:700 17px/36px Unbounded,sans-serif;text-align:center}
+ol.rules h3{font:700 18px/1.3 Manrope,sans-serif;margin:0 0 6px}
+ol.rules p{margin:0;color:var(--mute)}
+ol.rules p+p{margin-top:8px}
+.ladder{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.ladder li{border-radius:14px;padding:14px 18px;color:#fff;background:var(--c);margin-left:calc(var(--i)*22px);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.ladder b{display:block;font:700 18px Manrope,sans-serif}
+.ladder span{font-size:15px;opacity:.95}
+.ladder li:nth-child(1){--c:var(--step1);--i:0}.ladder li:nth-child(2){--c:var(--step2);--i:1}.ladder li:nth-child(3){--c:var(--step3);--i:2;color:#2a1c00}.ladder li:nth-child(4){--c:var(--step4);--i:3}
+.note{color:var(--mute);margin:14px 0 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg2);font-weight:700}tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px;margin-top:14px}
+summary{cursor:pointer;font-weight:700}
+details ul{margin:10px 0 2px;padding-left:20px;color:var(--mute)}
+code{background:var(--bg2);padding:1px 7px;border-radius:6px;font-size:.92em;color:var(--ink)}
+footer{max-width:720px;margin:0 auto;padding:0 22px 48px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="aur" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <button class="theme" id="theme" type="button" aria-label="Сменить тему">Тема</button>
+    <h1>anyone?</h1>
+    <p class="sub">Правила для модерации. Власть нужна, чтобы чату было спокойно, а не чтобы её приятно было применять.</p>
+    <p class="ver">Обновлено 13 декабря 2026 · <a href="./">Правила чата</a></p>
+  </div>
+</header>
+<main>
+<nav class="toc" aria-label="Содержание">
+  <a href="#base">Принципы</a><a href="#table">Чем наказывать</a><a href="#how">Как выдавать</a><a href="#appeals">Обжалования</a><a href="#grid">Сеть и глобаны</a><a href="#ethics">Этика</a><a href="#ranks">Ранги</a>
+</nav>
+
+<h2 id="base">Шесть принципов</h2>
+<ol class="rules">
+  <li><h3>Наказывай поступок, а не человека</h3><p>Любое решение опирается на конкретное правило чата и одинаково для друга и для незнакомца. Если не можешь назвать пункт, значит, наказывать рано.</p></li>
+  <li><h3>Ты не судья в своём споре</h3><p>Если конфликт касается тебя лично, ты его участник. Позови другого модератора и не выдавай наказание сам.</p></li>
+  <li><h3>Причина обязательна</h3><p>Пиши её второй строкой команды. Без причины нельзя проверить обжалование, а доверие к модерации тает.</p></li>
+  <li><h3>Сначала разговор, потом наказание</h3><p>Исключение — тяжёлые нарушения: скам, 18+, дети, доксинг, рейды. Там сразу бан или глобан.</p></li>
+  <li><h3>Спокойный тон</h3><p>Не язви и не выясняй отношения в общем чате. Короткая причина, наказание, дальше работаем.</p></li>
+  <li><h3>Сомневаешься — не наказывай</h3><p>Спроси старшего по рангу. Пропущенный спорный случай лучше несправедливого бана.</p></li>
+</ol>
+
+<h2 id="table">Чем наказывать</h2>
+<div class="tw"><table>
+  <tr><th>Нарушение</th><th>Первый раз</th><th>Повторно</th></tr>
+  <tr><td>Оскорбления, токсичность</td><td>Варн</td><td>Мут на 1–3 дня, затем бан</td></tr>
+  <tr><td>Спам, флуд, реклама</td><td>Удалить и варн</td><td>Мут на неделю, затем бан</td></tr>
+  <tr><td>Рекламные боты, фишинг, скам</td><td>Бан сразу, при рейде глобан</td><td>—</td></tr>
+  <tr><td>18+ и шок-контент</td><td>Мут на день и варн</td><td>Бан</td></tr>
+  <tr><td>Насилие над детьми в любом виде</td><td>Глобан сразу и жалоба в Telegram</td><td>—</td></tr>
+  <tr><td>Доксинг, чужие личные данные</td><td>Удалить и бан</td><td>Глобан</td></tr>
+  <tr><td>Накрутка репутации, мультиакки, баги</td><td>Откатить накрутку и варн</td><td>Бан</td></tr>
+  <tr><td>Рп-домогательство</td><td>Мут</td><td>Бан</td></tr>
+  <tr><td>Обход бана</td><td>Бан на больший срок</td><td>Глобан</td></tr>
+</table></div>
+<p class="note">Это ориентир, а не автомат. Срок выбирай по тяжести случая, а не по настроению.</p>
+
+<h2 id="how">Как выдавать</h2>
+<p>Команда, срок и участник в первой строке, причина во второй:</p>
+<p><code>Бан 7 дней @ник</code><br><code>Спам ссылками в чате</code></p>
+<p>Так же работают <code>Мут</code> и <code>Варн</code>. Участника можно указать ответом на сообщение, @ником или ID. Что и за что выдали, покажет <code>причина @ник</code>, предупреждения — <code>варны @ник</code>, все баны — <code>банлист</code>.</p>
+<p>Варн действует 30 дней, три варна дают бан на 7 дней, мут без срока длится неделю.</p>
+
+<h2 id="appeals">Обжалования и поддержка</h2>
+<ol class="rules">
+  <li><h3>Решают от второго ранга</h3><p>Заявка приходит в группу админов с кнопками «Снять наказание» и «Отклонить». Цель — ответить за один-два дня.</p></li>
+  <li><h3>Свои наказания не разбираешь</h3><p>Если наказание выдал ты, передай заявку коллеге.</p></li>
+  <li><h3>Снимай по делу</h3><p>Ошибка, нет доказательств, человек всё понял и срок уже достаточен — снимай. Явное нарушение — отклоняй. Решение окончательное, пересмотр только при новых фактах.</p></li>
+  <li><h3>Поддержка — вежливо и по делу</h3><p>На обычные вопросы отвечай реплаем на сообщение бота в группе админов. Не раскрывай лишнего о других участниках и не обещай того, чего не можешь сделать.</p></li>
+</ol>
+
+<h2 id="grid">Сеть чатов и глобаны</h2>
+<ol class="rules">
+  <li><h3>Глобан — для тяжёлого и массового</h3><p>Рейды, спам-волны, скам, 18+, дети, доксинг, обход бана. Ссору и грубость наказывай локально.</p></li>
+  <li><h3>Доказательства и причина</h3><p>Скрин или ссылка на сообщение и понятная причина. Глобан другого модератора не отменяй без разговора с ним.</p></li>
+  <li><h3>Как это работает</h3><p>Команды <code>глобан</code>, <code>гломут</code>, <code>сетка кик</code> доступны глобальным модераторам. Забаненный глобаном бот сам возвращает в бан при входе в любой чат сети.</p></li>
+</ol>
+
+<h2 id="ethics">Тайна и этика</h2>
+<ol class="rules">
+  <li><h3>Внутреннее остаётся внутренним</h3><p>Причины наказаний, обращения в поддержку, личные данные и переписки участников не публикуются и не пересылаются.</p></li>
+  <li><h3>Споры админов — в группе админов</h3><p>Не выноси разногласия в общий чат и не обсуждай там решения коллег.</p></li>
+  <li><h3>Ранг не для выгоды</h3><p>Никаких продаж рангов и наград, снятия наказаний по знакомству, мести и показательных банов.</p></li>
+  <li><h3>Критику слушай</h3><p>Спор о модерации допустим, если без оскорблений. Не удаляй такие сообщения и не наказывай за них.</p></li>
+  <li><h3>Ранг можно потерять</h3><p>За злоупотребления и долгую неактивность ранг снимает создатель или старший администратор.</p></li>
+</ol>
+
+<h2 id="ranks">Ранги и команды</h2>
+<div class="tw"><table>
+  <tr><th>Ранг</th><th>Команды</th></tr>
+  <tr><td>1 · Мл. модератор</td><td>мут, размут, варн, -варн, варны, причина, банлист, награды 1 степени</td></tr>
+  <tr><td>2 · Ст. модератор</td><td>бан, разбан, кик, решения по обжалованиям, снять награду</td></tr>
+  <tr><td>3 · Мл. администратор</td><td>+модер и -модер (до ранга ниже своего), правила, приветствие, разрешить ссылку, настройка рп</td></tr>
+  <tr><td>4 · Ст. администратор</td><td>контроль ссылок: +теги, -чаты, +сайты, +боты и другие</td></tr>
+  <tr><td>5 · Создатель</td><td>привязка чата, сеть и глобальные ранги, перенос из Ириса</td></tr>
+</table></div>
+<p class="note">Глобальные роли отдельные: глмодер и гладмин. Полный список команд покажет <code>помощь</code>.</p>
+</main>
+<footer>Эти правила внутренние. Если что-то неясно, спроси старшего по рангу, а не гадай.</footer>
+<script>
+(function(){
+  var root=document.documentElement,btn=document.getElementById('theme');
+  try{var t=localStorage.getItem('rules-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+  function isDark(){var a=root.getAttribute('data-theme');return a?a==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  function label(){btn.textContent=isDark()?'Светлая тема':'Тёмная тема'}label();
+  btn.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('rules-theme',n)}catch(e){}label();flakeColor()});
+  var c=document.getElementById('snow'),x=c.getContext('2d'),f=[],w,h,col='255,255,255',raf;
+  function flakeColor(){col=isDark()?'235,245,255':'255,255,255'}flakeColor();
+  function size(){var r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=c.width=r.width*d;h=c.height=r.height*d;f=[];for(var i=0;i<Math.round(r.width/9);i++)f.push({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.8+.6)*d,s:(Math.random()*.5+.25)*d,p:Math.random()*6})}
+  function draw(t){x.clearRect(0,0,w,h);for(var i=0;i<f.length;i++){var q=f[i];q.y+=q.s;q.x+=Math.sin(t/1800+q.p)*.35;if(q.y>h+4){q.y=-4;q.x=Math.random()*w}x.fillStyle='rgba('+col+','+(.45+q.r/6)+')';x.beginPath();x.arc(q.x,q.y,q.r,0,6.3);x.fill()}raf=requestAnimationFrame(draw)}
+  size();addEventListener('resize',size);
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){draw(0);cancelAnimationFrame(raf)}else{raf=requestAnimationFrame(draw)}
+  document.addEventListener('visibilitychange',function(){if(still)return;if(document.hidden)cancelAnimationFrame(raf);else raf=requestAnimationFrame(draw)});
+})();
+</script>
+</body>
+</html>
